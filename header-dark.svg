@@ -1,0 +1,504 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1400" height="850" viewBox="0 0 1400 850"
+     role="img"
+     aria-label="Erfan Backend Developer - Animated API Architecture">
+
+<defs>
+<style>
+.m {
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+.main {fill:#e6edf3}
+.muted {fill:#8b949e}
+.green {fill:#3fb950}
+.blue {fill:#58a6ff}
+.purple {fill:#bc8cff}
+
+.panel {
+    fill:#161b22;
+    stroke:#30363d;
+    stroke-width:2;
+}
+
+.flow {
+    fill:none;
+    stroke-dasharray:8 12;
+    animation:flow 1.5s linear infinite;
+}
+
+.flow-slow {
+    fill:none;
+    stroke-dasharray:5 10;
+    animation:flow 2.2s linear infinite;
+}
+
+.request {
+    stroke:#3fb950;
+    stroke-width:3.5;
+}
+
+.response {
+    stroke:#58a6ff;
+    stroke-width:3.5;
+}
+
+.redis-line {
+    stroke:#bc8cff;
+    stroke-width:3.5;
+}
+
+.database-line {
+    stroke:#58a6ff;
+    stroke-width:3.5;
+}
+
+.cursor {
+    animation:blink 1s steps(2) infinite;
+}
+
+.api-line {
+    opacity:0;
+    animation:api-cycle 16s infinite;
+}
+
+.api-1 {animation-delay:0s}
+.api-2 {animation-delay:4s}
+.api-3 {animation-delay:8s}
+.api-4 {animation-delay:12s}
+
+.packet {
+    filter:drop-shadow(0 0 5px currentColor);
+}
+
+@keyframes flow {
+    to {stroke-dashoffset:-40}
+}
+
+@keyframes blink {
+    50% {opacity:0}
+}
+
+@keyframes api-cycle {
+    0%,3% {opacity:0}
+    7%,21% {opacity:1}
+    25%,100% {opacity:0}
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .flow,.flow-slow,.cursor,.api-line {
+        animation:none;
+    }
+    .api-1 {opacity:1}
+    .api-2,.api-3,.api-4 {opacity:0}
+}
+</style>
+
+<marker id="arrow-green"
+        markerWidth="12" markerHeight="12"
+        refX="9" refY="5"
+        orient="auto" markerUnits="userSpaceOnUse">
+    <path d="M1 1 L9 5 L1 9"
+          fill="none" stroke="#3fb950"
+          stroke-width="1.7"/>
+</marker>
+
+<marker id="arrow-blue"
+        markerWidth="12" markerHeight="12"
+        refX="9" refY="5"
+        orient="auto" markerUnits="userSpaceOnUse">
+    <path d="M1 1 L9 5 L1 9"
+          fill="none" stroke="#58a6ff"
+          stroke-width="1.7"/>
+</marker>
+
+<marker id="arrow-purple"
+        markerWidth="12" markerHeight="12"
+        refX="9" refY="5"
+        orient="auto" markerUnits="userSpaceOnUse">
+    <path d="M1 1 L9 5 L1 9"
+          fill="none" stroke="#bc8cff"
+          stroke-width="1.7"/>
+</marker>
+</defs>
+
+<!-- Background -->
+<rect x="2" y="2" width="1396" height="846"
+      rx="20" fill="#0d1117"
+      stroke="#30363d" stroke-width="2"/>
+
+<!-- Header -->
+<circle cx="34" cy="35" r="8" fill="#ff5f57"/>
+<circle cx="60" cy="35" r="8" fill="#febc2e"/>
+<circle cx="86" cy="35" r="8" fill="#28c840"/>
+
+<text x="700" y="43" text-anchor="middle"
+      class="m muted" font-size="18">
+    BACKEND ENGINEERING / API ARCHITECTURE
+</text>
+
+<path d="M2 75 H1398"
+      stroke="#30363d" stroke-width="2"/>
+
+<!-- Profile -->
+<text x="65" y="135"
+      class="m green" font-size="22">
+    $ whoami
+</text>
+
+<text x="65" y="197"
+      class="m main" font-size="50"
+      font-weight="700">
+    Hi, I'm Erfan<tspan class="green cursor">_</tspan>
+</text>
+
+<!-- Animated API identity -->
+<g class="m" font-size="23">
+
+    <text x="68" y="240" class="api-line api-1">
+        <tspan fill="#3fb950">GET</tspan>
+        <tspan fill="#58a6ff"> /api/v1/users/ </tspan>
+        <tspan fill="#3fb950">→ 200 OK</tspan>
+    </text>
+
+    <text x="68" y="240" class="api-line api-2">
+        <tspan fill="#bc8cff">POST</tspan>
+        <tspan fill="#58a6ff"> /api/v1/auth/token/ </tspan>
+        <tspan fill="#3fb950">→ 201 CREATED</tspan>
+    </text>
+
+    <text x="68" y="240" class="api-line api-3">
+        <tspan fill="#febc2e">PATCH</tspan>
+        <tspan fill="#58a6ff"> /api/v1/users/me/ </tspan>
+        <tspan fill="#3fb950">→ 200 OK</tspan>
+    </text>
+
+    <text x="68" y="240" class="api-line api-4">
+        <tspan fill="#58a6ff">DELETE</tspan>
+        <tspan fill="#58a6ff"> /api/v1/sessions/42/ </tspan>
+        <tspan fill="#3fb950">→ 204 NO CONTENT</tspan>
+    </text>
+</g>
+
+<text x="68" y="278"
+      class="m muted" font-size="22">
+    Python · Django · REST Framework · Backend Engineering
+</text>
+
+<path d="M50 315 H1350"
+      stroke="#30363d" stroke-dasharray="4 8"/>
+
+<text x="65" y="355"
+      class="m muted" font-size="22">
+    SYSTEM COMMUNICATION FLOW
+</text>
+
+<!-- Client request -->
+<path d="M365 445 H515"
+      class="request"
+      fill="none"
+      marker-end="url(#arrow-green)"/>
+
+<path d="M365 445 H515"
+      class="flow request"/>
+
+<!-- Client response -->
+<path d="M515 520 H365"
+      class="response"
+      fill="none"
+      marker-end="url(#arrow-blue)"/>
+
+<path d="M515 520 H365"
+      class="flow response"/>
+
+<!-- Client packets -->
+<path id="client-request-path"
+      d="M365 445 H515" fill="none"/>
+
+<path id="client-response-path"
+      d="M515 520 H365" fill="none"/>
+
+<circle r="5" fill="#3fb950" class="packet">
+    <animateMotion dur="2s" repeatCount="indefinite">
+        <mpath xlink:href="#client-request-path"/>
+    </animateMotion>
+</circle>
+
+<circle r="5" fill="#58a6ff" class="packet">
+    <animateMotion dur="2.4s" repeatCount="indefinite">
+        <mpath xlink:href="#client-response-path"/>
+    </animateMotion>
+</circle>
+
+<!-- Client -->
+<rect x="65" y="405" width="300" height="175"
+      rx="14" class="panel"/>
+
+<path d="M80 407 H350"
+      stroke="#3fb950" stroke-width="4"/>
+
+<text x="215" y="455" text-anchor="middle"
+      class="m main" font-size="27"
+      font-weight="700">
+    CLIENT
+</text>
+
+<text x="215" y="492" text-anchor="middle"
+      class="m muted" font-size="18">
+    Browser / Mobile App
+</text>
+
+<text x="215" y="524" text-anchor="middle"
+      class="m muted" font-size="17">
+    API Consumer
+</text>
+
+<text x="215" y="554" text-anchor="middle"
+      class="m green" font-size="16">
+    HTTPS / TLS
+</text>
+
+<!-- Client labels -->
+<text x="440" y="415" text-anchor="middle"
+      class="m green" font-size="16">
+    REQUEST
+</text>
+
+<text x="440" y="434" text-anchor="middle"
+      class="m muted" font-size="14">
+    HTTP / JSON
+</text>
+
+<text x="440" y="545" text-anchor="middle"
+      class="m blue" font-size="16">
+    RESPONSE
+</text>
+
+<text x="440" y="565" text-anchor="middle"
+      class="m muted" font-size="14">
+    JSON / STATUS
+</text>
+
+<!-- Backend -->
+<rect x="515" y="390" width="400" height="195"
+      rx="16" fill="#161b22"
+      stroke="#3fb950" stroke-width="2.5"/>
+
+<path d="M530 392 H900"
+      stroke="#3fb950" stroke-width="5"/>
+
+<text x="715" y="445" text-anchor="middle"
+      class="m main" font-size="25"
+      font-weight="700">
+    DJANGO REST FRAMEWORK
+</text>
+
+<text x="715" y="480" text-anchor="middle"
+      class="m green" font-size="19">
+    REST API / HTTP
+</text>
+
+<path d="M550 500 H880"
+      stroke="#30363d" stroke-width="1.5"/>
+
+<text x="715" y="530" text-anchor="middle"
+      class="m muted" font-size="17">
+    Routing · Serializers · Validation
+</text>
+
+<text x="715" y="558" text-anchor="middle"
+      class="m muted" font-size="16">
+    Authentication · Permissions · ORM
+</text>
+
+<!-- Backend to Redis -->
+<path d="M915 425 H1000 V260 H1090"
+      class="redis-line"
+      fill="none"
+      marker-end="url(#arrow-purple)"/>
+
+<path d="M915 425 H1000 V260 H1090"
+      class="flow redis-line"/>
+
+<!-- Redis to Backend -->
+<path d="M1090 310 H1045 V485 H915"
+      class="redis-line"
+      fill="none"
+      marker-end="url(#arrow-purple)"/>
+
+<path d="M1090 310 H1045 V485 H915"
+      class="flow-slow redis-line"/>
+
+<!-- Redis packets -->
+<path id="redis-request-path"
+      d="M915 425 H1000 V260 H1090" fill="none"/>
+
+<path id="redis-response-path"
+      d="M1090 310 H1045 V485 H915" fill="none"/>
+
+<circle r="5" fill="#bc8cff">
+    <animateMotion dur="3s" repeatCount="indefinite">
+        <mpath xlink:href="#redis-request-path"/>
+    </animateMotion>
+</circle>
+
+<circle r="5" fill="#bc8cff">
+    <animateMotion dur="3.5s" repeatCount="indefinite">
+        <mpath xlink:href="#redis-response-path"/>
+    </animateMotion>
+</circle>
+
+<!-- Redis labels -->
+<text x="1000" y="190" text-anchor="middle"
+      class="m purple" font-size="16">
+    CACHE LOOKUP
+</text>
+
+<text x="1000" y="209" text-anchor="middle"
+      class="m muted" font-size="14">
+    TCP / RESP
+</text>
+
+<text x="1045" y="510" text-anchor="middle"
+      class="m purple" font-size="15">
+    CACHE RESULT
+</text>
+
+<!-- Redis -->
+<rect x="1090" y="205" width="250" height="145"
+      rx="14" class="panel"/>
+
+<path d="M1105 207 H1325"
+      stroke="#bc8cff" stroke-width="4"/>
+
+<text x="1215" y="255" text-anchor="middle"
+      class="m purple" font-size="26"
+      font-weight="700">
+    REDIS
+</text>
+
+<text x="1215" y="289" text-anchor="middle"
+      class="m main" font-size="19">
+    In-Memory Cache
+</text>
+
+<text x="1215" y="318" text-anchor="middle"
+      class="m muted" font-size="17">
+    Key / Value · TTL
+</text>
+
+<text x="1215" y="340" text-anchor="middle"
+      class="m muted" font-size="14">
+    Cache Hit / Cache Miss
+</text>
+
+<!-- Backend to PostgreSQL -->
+<path d="M915 535 H1000 V675 H1090"
+      class="database-line"
+      fill="none"
+      marker-end="url(#arrow-blue)"/>
+
+<path d="M915 535 H1000 V675 H1090"
+      class="flow database-line"/>
+
+<!-- PostgreSQL to Backend -->
+<path d="M1090 725 H1045 V555 H915"
+      class="database-line"
+      fill="none"
+      marker-end="url(#arrow-blue)"/>
+
+<path d="M1090 725 H1045 V555 H915"
+      class="flow-slow database-line"/>
+
+<!-- Database packets -->
+<path id="database-request-path"
+      d="M915 535 H1000 V675 H1090" fill="none"/>
+
+<path id="database-response-path"
+      d="M1090 725 H1045 V555 H915" fill="none"/>
+
+<circle r="5" fill="#58a6ff">
+    <animateMotion dur="3.2s" repeatCount="indefinite">
+        <mpath xlink:href="#database-request-path"/>
+    </animateMotion>
+</circle>
+
+<circle r="5" fill="#58a6ff">
+    <animateMotion dur="3.6s" repeatCount="indefinite">
+        <mpath xlink:href="#database-response-path"/>
+    </animateMotion>
+</circle>
+
+<!-- Database labels -->
+<text x="1000" y="615" text-anchor="middle"
+      class="m blue" font-size="16">
+    SQL QUERY
+</text>
+
+<text x="1000" y="635" text-anchor="middle"
+      class="m muted" font-size="14">
+    TCP / PostgreSQL
+</text>
+
+<text x="1045" y="545" text-anchor="middle"
+      class="m blue" font-size="15">
+    QUERY RESULT
+</text>
+
+<!-- PostgreSQL -->
+<rect x="1090" y="615" width="250" height="145"
+      rx="14" class="panel"/>
+
+<path d="M1105 617 H1325"
+      stroke="#58a6ff" stroke-width="4"/>
+
+<text x="1215" y="665" text-anchor="middle"
+      class="m blue" font-size="25"
+      font-weight="700">
+    POSTGRESQL
+</text>
+
+<text x="1215" y="699" text-anchor="middle"
+      class="m main" font-size="19">
+    Primary Database
+</text>
+
+<text x="1215" y="728" text-anchor="middle"
+      class="m muted" font-size="17">
+    Persistent Storage
+</text>
+
+<text x="1215" y="750" text-anchor="middle"
+      class="m muted" font-size="14">
+    Relational Data
+</text>
+
+<!-- Footer -->
+<path d="M50 790 H1350"
+      stroke="#30363d" stroke-width="1.5"/>
+
+<circle cx="70" cy="818" r="5" fill="#bc8cff"/>
+
+<text x="85" y="823"
+      class="m purple" font-size="15">
+    CACHE
+</text>
+
+<text x="155" y="823"
+      class="m muted" font-size="15">
+    Redis lookup / cached response
+</text>
+
+<circle cx="570" cy="818" r="5" fill="#58a6ff"/>
+
+<text x="585" y="823"
+      class="m blue" font-size="15">
+    DATABASE
+</text>
+
+<text x="685" y="823"
+      class="m muted" font-size="15">
+    SQL query / persistent data
+</text>
+
+</svg>

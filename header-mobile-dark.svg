@@ -1,0 +1,274 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="420" height="790"
+     viewBox="0 0 420 790"
+     role="img"
+     aria-label="Erfan Backend Architecture Mobile Dark">
+
+<style>
+.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.bg{fill:#0d1117}
+.panel{fill:#161b22;stroke:#30363d}
+.main{fill:#e6edf3}
+.muted{fill:#8b949e}
+.green{fill:#3fb950}
+.blue{fill:#58a6ff}
+.purple{fill:#bc8cff}
+.border{stroke:#30363d;fill:none}
+
+.flow{
+  fill:none;
+  stroke-dasharray:8 11;
+  animation:flow 1.5s linear infinite;
+}
+.flow-slow{
+  fill:none;
+  stroke-dasharray:5 10;
+  animation:flow 2.2s linear infinite;
+}
+.request{stroke:#3fb950;stroke-width:3}
+.response{stroke:#58a6ff;stroke-width:3}
+.redis-line{stroke:#bc8cff;stroke-width:3}
+.database-line{stroke:#58a6ff;stroke-width:3}
+
+@keyframes flow{
+  to{stroke-dashoffset:-38}
+}
+
+.api-line{
+  opacity:0;
+  animation:api-cycle 16s infinite;
+}
+.api-1{animation-delay:0s}
+.api-2{animation-delay:4s}
+.api-3{animation-delay:8s}
+.api-4{animation-delay:12s}
+
+@keyframes api-cycle{
+  0%,3%{opacity:0}
+  7%,21%{opacity:1}
+  25%,100%{opacity:0}
+}
+
+.cursor{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.node-dot{
+  animation:pulse 2s ease-in-out infinite;
+  transform-box:fill-box;
+  transform-origin:center;
+}
+@keyframes pulse{
+  0%,100%{opacity:.45;transform:scale(.85)}
+  50%{opacity:1;transform:scale(1.15)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .flow,.flow-slow,.api-line,.cursor,.node-dot{
+    animation:none!important;
+  }
+  .api-1{opacity:1}
+  .api-2,.api-3,.api-4{opacity:0}
+}
+</style>
+
+<!-- Background -->
+<rect class="bg" x="1" y="1" width="418" height="788"
+      rx="17" stroke="#30363d" stroke-width="1.5"/>
+
+<!-- Terminal header -->
+<circle cx="26" cy="24" r="6" fill="#ff5f57"/>
+<circle cx="46" cy="24" r="6" fill="#febc2e"/>
+<circle cx="66" cy="24" r="6" fill="#28c840"/>
+<text x="392" y="29" text-anchor="end"
+      class="m muted" font-size="10">BACKEND / MOBILE</text>
+<path d="M1 46 H419" class="border"/>
+
+<!-- Profile -->
+<text x="26" y="82" class="m green" font-size="17">$ WHO AM I ?</text>
+<text x="26" y="124" class="m main"
+      font-size="33" font-weight="700">
+  Hi, I'm Erfan<tspan class="cursor green">_</tspan>
+</text>
+
+<g class="m blue" font-size="16">
+  <text x="27" y="157" class="api-line api-1">&gt; Backend Developer</text>
+  <text x="27" y="157" class="api-line api-2">&gt; Django &amp; REST APIs</text>
+  <text x="27" y="157" class="api-line api-3">&gt; Database Architecture</text>
+  <text x="27" y="157" class="api-line api-4">&gt; Building scalable backends</text>
+</g>
+
+<!-- API terminal -->
+<rect x="25" y="174" width="370" height="34"
+      rx="7" class="panel" stroke-width="1"/>
+
+<g class="m" font-size="11.5">
+  <text x="39" y="196" class="api-line api-1 green">
+    GET /api/v1/users/  →  200 OK
+  </text>
+  <text x="39" y="196" class="api-line api-2 purple">
+    POST /api/v1/auth/token/  →  200 OK
+  </text>
+  <text x="39" y="196" class="api-line api-3 blue">
+    PATCH /api/v1/users/me/  →  200 OK
+  </text>
+  <text x="39" y="196" class="api-line api-4 green">
+    DELETE /api/v1/sessions/42/  →  204
+  </text>
+</g>
+
+<!-- Client -->
+<rect x="65" y="222" width="290" height="55"
+      rx="11" class="panel" stroke-width="1.5"/>
+<text x="210" y="246" text-anchor="middle"
+      class="m main" font-size="19" font-weight="700">Client</text>
+<text x="210" y="264" text-anchor="middle"
+      class="m muted" font-size="11">HTTP Requests · JSON Responses</text>
+
+<!-- Client / Django connection -->
+<path d="M210 277 V350" class="border" stroke-width="2.5"/>
+<path d="M210 277 V350" class="flow request"/>
+<path d="M210 350 V277" class="flow response"/>
+
+<!-- Django -->
+<rect x="40" y="350" width="340" height="80"
+      rx="12" class="panel" stroke="#3fb950" stroke-width="1.8"/>
+<circle cx="65" cy="375" r="4" class="green node-dot"/>
+<text x="210" y="382" text-anchor="middle"
+      class="m main" font-size="21" font-weight="700">
+  Django REST Framework
+</text>
+<text x="210" y="407" text-anchor="middle"
+      class="m muted" font-size="12">
+  API · Authentication · Business Logic
+</text>
+
+<!-- Service routing backbone -->
+<path d="M210 430 V475 H28 V714" class="border" stroke-width="2.5"/>
+<path d="M210 430 V475 H28 V714"
+      class="flow-slow redis-line" stroke-width="2.5"/>
+
+<!-- Service connections -->
+<path d="M28 564 H58" class="border" stroke-width="2.5"/>
+<path d="M28 564 H58" class="flow redis-line"/>
+
+<path d="M28 639 H58" class="border" stroke-width="2.5"/>
+<path d="M28 639 H58" class="flow database-line"/>
+
+<path d="M28 714 H58" class="border" stroke-width="2.5"/>
+<path d="M28 714 H58" class="flow database-line"/>
+
+<!-- Redis -->
+<rect x="58" y="535" width="337" height="58"
+      rx="10" class="panel" stroke="#bc8cff" stroke-width="1.5"/>
+<circle cx="79" cy="564" r="4" class="purple node-dot"/>
+<text x="96" y="560" class="m main"
+      font-size="17" font-weight="700">Redis</text>
+<text x="96" y="578" class="m muted" font-size="11">
+  Cache · Fast Data Access
+</text>
+<rect x="320" y="550" width="59" height="25"
+      rx="6" fill="#bc8cff" opacity=".14"/>
+<text x="349.5" y="567" text-anchor="middle"
+      class="m purple" font-size="10">CACHE</text>
+
+<!-- PostgreSQL -->
+<rect x="58" y="610" width="337" height="58"
+      rx="10" class="panel" stroke="#58a6ff" stroke-width="1.5"/>
+<circle cx="79" cy="639" r="4" class="blue node-dot"/>
+<text x="96" y="635" class="m main"
+      font-size="17" font-weight="700">PostgreSQL</text>
+<text x="96" y="653" class="m muted" font-size="11">
+  Relational Data · SQL Queries
+</text>
+<rect x="320" y="625" width="59" height="25"
+      rx="6" fill="#58a6ff" opacity=".14"/>
+<text x="349.5" y="642" text-anchor="middle"
+      class="m blue" font-size="10">DATABASE</text>
+
+<!-- MySQL -->
+<rect x="58" y="685" width="337" height="58"
+      rx="10" class="panel" stroke="#58a6ff" stroke-width="1.5"/>
+<circle cx="79" cy="714" r="4" class="blue node-dot"/>
+<text x="96" y="710" class="m main"
+      font-size="17" font-weight="700">MySQL</text>
+<text x="96" y="728" class="m muted" font-size="11">
+  Relational Database
+</text>
+<rect x="320" y="700" width="59" height="25"
+      rx="6" fill="#58a6ff" opacity=".14"/>
+<text x="349.5" y="717" text-anchor="middle"
+      class="m blue" font-size="10">DATABASE</text>
+
+<!-- Animated paths -->
+<defs>
+  <path id="client-request" d="M210 277 V350"/>
+  <path id="client-response" d="M210 350 V277"/>
+
+  <path id="redis-request" d="M210 430 V475 H28 V564 H58"/>
+  <path id="redis-response" d="M58 564 H28 V475 H210 V430"/>
+
+  <path id="postgres-request" d="M210 430 V475 H28 V639 H58"/>
+  <path id="postgres-response" d="M58 639 H28 V475 H210 V430"/>
+
+  <path id="mysql-request" d="M210 430 V475 H28 V714 H58"/>
+  <path id="mysql-response" d="M58 714 H28 V475 H210 V430"/>
+</defs>
+
+<!-- Client packets -->
+<circle r="4" fill="#3fb950">
+  <animateMotion dur="1.8s" repeatCount="indefinite">
+    <mpath xlink:href="#client-request"/>
+  </animateMotion>
+</circle>
+<circle r="4" fill="#58a6ff">
+  <animateMotion dur="2s" begin=".9s" repeatCount="indefinite">
+    <mpath xlink:href="#client-response"/>
+  </animateMotion>
+</circle>
+
+<!-- Redis packets -->
+<circle r="4" fill="#bc8cff">
+  <animateMotion dur="3.1s" begin=".2s" repeatCount="indefinite">
+    <mpath xlink:href="#redis-request"/>
+  </animateMotion>
+</circle>
+<circle r="3.5" fill="#bc8cff">
+  <animateMotion dur="3.1s" begin="1.7s" repeatCount="indefinite">
+    <mpath xlink:href="#redis-response"/>
+  </animateMotion>
+</circle>
+
+<!-- PostgreSQL packets -->
+<circle r="4" fill="#58a6ff">
+  <animateMotion dur="3.5s" begin=".8s" repeatCount="indefinite">
+    <mpath xlink:href="#postgres-request"/>
+  </animateMotion>
+</circle>
+<circle r="3.5" fill="#58a6ff">
+  <animateMotion dur="3.5s" begin="2.5s" repeatCount="indefinite">
+    <mpath xlink:href="#postgres-response"/>
+  </animateMotion>
+</circle>
+
+<!-- MySQL packets -->
+<circle r="4" fill="#58a6ff">
+  <animateMotion dur="3.8s" begin="1.3s" repeatCount="indefinite">
+    <mpath xlink:href="#mysql-request"/>
+  </animateMotion>
+</circle>
+<circle r="3.5" fill="#58a6ff">
+  <animateMotion dur="3.8s" begin="2.9s" repeatCount="indefinite">
+    <mpath xlink:href="#mysql-response"/>
+  </animateMotion>
+</circle>
+
+<!-- Footer -->
+<path d="M25 762 H395" class="border"/>
+<text x="210" y="779" text-anchor="middle"
+      class="m muted" font-size="9">
+  PYTHON · DJANGO · DRF · REDIS · SQL
+</text>
+
+</svg>
