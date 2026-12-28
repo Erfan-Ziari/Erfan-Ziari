@@ -81,7 +81,7 @@
 <circle cx="46" cy="24" r="6" fill="#febc2e"/>
 <circle cx="66" cy="24" r="6" fill="#28c840"/>
 <text x="392" y="29" text-anchor="end"
-      class="m muted" font-size="10">BACKEND / MOBILE</text>
+      class="m muted" font-size="10"></text>
 <path d="M1 46 H419" class="border"/>
 
 <!-- Profile -->
