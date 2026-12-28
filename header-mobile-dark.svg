@@ -81,6 +81,9 @@
 <circle cx="26" cy="24" r="6" fill="#ff5f57"/>
 <circle cx="46" cy="24" r="6" fill="#febc2e"/>
 <circle cx="66" cy="24" r="6" fill="#28c840"/>
+<text x="392" y="29" text-anchor="end"
+      class="m muted" font-size="10">BACKEND ARCHITECTURE</text>
+<path d="M1 46 H419" class="border"/>
 
 <!-- Profile -->
 <text x="26" y="82" class="m green" font-size="17">$ WHO AM I ?</text>
